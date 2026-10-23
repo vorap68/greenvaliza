@@ -18,10 +18,5 @@ const routesAuthFront = [
        component: () => import('../comments/AuthCommentForm.vue'),
     },
 
-    {
-          path: '/comment=panel',
-        name: 'CommentPanel',
-       component: () => import('../comments/CommentPanel.vue'),
-    }
-]
+   ]
 export default routesAuthFront;

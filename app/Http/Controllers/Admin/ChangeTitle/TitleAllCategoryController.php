@@ -45,7 +45,7 @@ class TitleAllCategoryController
 
                 break;
             case 'mybook':
-                $modelClass = \App\Models\Posts\MybookPost::class;
+                $modelClass = \App\Models\Posts\MybookPost::class; 
                 $menuClass  = 'mybookMenu';
                 break;
             default:

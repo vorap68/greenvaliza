@@ -1,10 +1,10 @@
 import { createApp } from 'vue'
 
-import App from './App.vue'
-import routerfront from './front/route/router-front.js'; 
-const app = createApp(App);
-app.use(routerfront);
-app.mount('#app');
+// import App from './App.vue'
+// import routerfront from './front/route/router-front.js'; 
+// const app = createApp(App);
+// app.use(routerfront);
+// app.mount('#app');
 
 import Admin from './Admin.vue'
 import routeradmin from './admin/route/router-admin.js'; 

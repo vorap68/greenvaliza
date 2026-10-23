@@ -15,7 +15,7 @@ class ChangeTitleTravelService
 {
 
 /**
- * метод для обновления заголовка поста в категории travel для компонента post single
+ * метод для обновления заголовка поста в категории travel для компонента final-post 
  * @param  object  $finalPost  пост для обновления
  * @param  string $newTitle новый заголовок для поста
  * @param  object  $finalPost  пост для обновления
@@ -53,7 +53,7 @@ class ChangeTitleTravelService
 
 
     /**
-     * метод для обновления заголовка таблицы в категории travel для компонента table
+     * метод для обновления заголовка поста в категории travel для компонента single-post 
      * @param  object  $singlePost  таблица для обновления
      * @param  string $newTitle новый заголовок для таблицы
      * @return   обновленная таблица с новым заголовком 
@@ -83,7 +83,7 @@ class ChangeTitleTravelService
     }
 
     /**
-     * метод для обновления заголовка таблицы в категории travel для компонента table
+     * метод для обновления заголовка каталог-таблицы в категории travel для компонента table
      * @param  object  $tablePost  таблица для обновления
      * @param  string $newTitle новый заголовок для таблицы
      * @return   обновленная таблица с новым заголовком

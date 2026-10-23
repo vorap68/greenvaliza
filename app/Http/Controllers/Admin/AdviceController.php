@@ -18,7 +18,7 @@ class AdviceController extends Controller
      */
     public function index(Request $request)
     { 
-        $query = AdvicePost::query()->withCount('comments');
+        $query = AdvicePost::query()->withCount('comments'); 
         if ($request->has('search')) {
             $search = $request->input('search');
             $query  = $query->where('title', 'like', "%{$search}%");
@@ -27,28 +27,12 @@ class AdviceController extends Controller
         $sortDir = $request->input('sort_dir', 'desc');
         $query->orderBy($sortBy, $sortDir);
         if ($request->boolean('all')) {
-          
-            return AllPostResource::collection($query->get());
+          return AllPostResource::collection($query->get());
         }
         return AllPostResource::collection($query->paginate(10));
     }
 
-    /**
-     * Метод для обновления совета
-     * @param  Request $request  Объект запроса, содержащий обновленные данные
-     * @param  int $id           ID совета для обновления
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function update(Request $request, $id)
-    {
-        $content         = $request->input('content');
-        $advice          = AdvicePost::findOrFail($id);
-        $advice->content = $content;
-        $advice->save();
-        return response()->json(['message' => 'advice post updated successfully']);
-    }
-
-    /**
+      /**
      * метод для получения поста для компонета редактирования
      * @param  int $id           ID поста для получения
      * @return AllPostResource
@@ -59,13 +43,29 @@ class AdviceController extends Controller
         return new AllPostResource($advice);
     }
 
+    /**
+     * Метод для обновления совета
+     * @param  Request $request  Объект запроса, содержащий обновленные данные
+     * @param  int $id           ID совета для обновления
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function update(Request $request, $id)
+    {
+        $content = $request->input('content');
+        $advice = AdvicePost::findOrFail($id);
+        $advice->content = $content;
+        $advice->save();
+        return response()->json(['message' => 'advice post updated successfully']);
+    }
+
+  
      /**
       *  метод для переключения видимости поста
       * @param  int $id   ID поста для переключения видимости 
       */   
     public function visual($id)
     {
-        $advice            = AdvicePost::findOrFail($id);
+        $advice = AdvicePost::findOrFail($id);
         $advice->is_visual = ! $advice->is_visual;
         $advice->save();
         return response()->json(['message' => 'Advice post visual status changed successfully', 'is_visual' => $advice->is_visual]);

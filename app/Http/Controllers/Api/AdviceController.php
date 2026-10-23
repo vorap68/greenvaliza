@@ -17,8 +17,8 @@ class AdviceController extends Controller
      */
     public function index()
     {
-             $advices = AdviceMenu::where('is_visual', 1)->get();
-                return AllPostResource::collection($advices);
+         $advices = AdviceMenu::where('is_visual', 1)->get();
+         return AllPostResource::collection($advices);
     }
 
     /**

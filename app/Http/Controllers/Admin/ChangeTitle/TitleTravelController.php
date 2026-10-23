@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 class TitleTravelController
 {
 
-    protected $serviceTravelCat;
+    protected $serviceTravelCat; 
 
     /**
      * Конструктор для внедрения сервиса изменения заголовков в категории travel

@@ -1,6 +1,4 @@
 import { createApp } from 'vue'
-//import { createPinia } from 'pinia';
-//import { getActivePinia } from 'pinia';
 
 /**
  * Загрузка компонентов Vue 
@@ -11,11 +9,6 @@ import App from './App.vue'
 import routerfront from './front/route/router-front.js'; 
 const app = createApp(App);
 
-//const pinia = createPinia();
-
-//app.use(pinia);
-//console.log('PINIA CREATED:', pinia);
-//console.log('ACTIVE PINIA AFTER USE:', getActivePinia());
 app.use(routerfront);
 app.mount('#app');
 
@@ -25,11 +18,11 @@ app.mount('#app');
  * для администратора и их регистрация
  * Загрузка роутов для администратора и их регистрация
  */
-import Admin from './Admin.vue'
-import routeradmin from './admin/route/router-admin.js'; 
-const admin = createApp(Admin);
-admin.use(routeradmin);
-admin.mount('#admin');
+// import Admin from './Admin.vue'
+// import routeradmin from './admin/route/router-admin.js'; 
+// const admin = createApp(Admin);
+// admin.use(routeradmin);
+// admin.mount('#admin');
 
 import '../sass/app.scss';
 

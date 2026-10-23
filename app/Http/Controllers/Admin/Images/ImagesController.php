@@ -47,7 +47,7 @@ class ImagesController extends Controller
     
       
     /**
-     * Возвращает фото для карточек меню опред категории , для админ-фото
+     * Возвращает фото для карточек-меню опред категории , для админ-фото
      * @param  string $categoryCard  категория для получения фото
      * @return \Illuminate\Http\JsonResponse
      */
@@ -65,7 +65,7 @@ class ImagesController extends Controller
     }
 
     /**
-     * поиск фото по именим
+     * поиск фото по имени
      * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\JsonResponse
      */

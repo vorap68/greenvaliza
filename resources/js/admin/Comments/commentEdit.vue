@@ -111,8 +111,9 @@ components:{
         async getPost()
         {
             try{
-                console.log('Загрузка  поста ');
-                const response = await axios.get(`/api/admin/${this.category}/${this.postId}`);
+              const category = this.category === 'travel' ? 'travel-post' : this.category;
+                console.log('Загрузка  поста ',category);
+                const response = await axios.get(`/api/admin/${category}/${this.postId}`);
                 this.post = response.data.data;
                 console.log('current post :', this.post);
            } catch (error) {

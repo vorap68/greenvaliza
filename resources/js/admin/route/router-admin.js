@@ -3,7 +3,7 @@
  * и експортирование их в admin.js
  */ 
 import  {createRouter, createWebHistory} from 'vue-router';
-import routesAddinng from './adding-admin.js';
+import routesMainAddinng from './main-adding-admin.js';
 import travelPostAdminRoutes from './modules_post/travelpost-admin.js';
 import postAllAdminRoutes from './modules_post/post-admin.js';
 import postCardMenuroutes from './post-card.js';
@@ -14,7 +14,7 @@ import commentsForPost from './comment.js';
 const routeradmin = createRouter({
     history: createWebHistory(),
     routes: [
-        ...routesAddinng,
+        ...routesMainAddinng,
         ...travelPostAdminRoutes,
         ...postAllAdminRoutes,
         ...postCardMenuroutes,

@@ -40,7 +40,7 @@ import axios from 'axios';
 
 
 export default defineComponent({
-    name: 'CommentEdit',
+    name: 'CommentAddAdminReply',
 
    data() {
     return {

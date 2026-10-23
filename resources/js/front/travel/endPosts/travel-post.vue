@@ -11,11 +11,8 @@
         backgroundImage: `url('/storage/images/travels/${travel.slug}/firstfon.jpg')`,
         backgroundPosition: 'center',
     }">
-
         <div class=" content-block">
             <div class="entry-content" v-html="travel.content">
-
-
             </div>
         </div>
     </div>

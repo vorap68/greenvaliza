@@ -89,13 +89,13 @@ export default defineComponent({
              * этого поста, где он может добавить контент и изображения.
              */
             const formData = new FormData();
-            console.log('formData', formData);
+           // console.log('formData', formData);
             formData.append("title", this.form.title);
             formData.append("description", this.form.description);
             formData.append("table_id", this.form.parent_title);
 
             console.log('formData', formData);
-            die();
+            //die();
             try {
                 //создаем пост-превью-заставка
                 const response = await axios.post(

@@ -86,7 +86,7 @@ class CardCreatorController extends Controller
             //dd('path',$path);
             // имя файла
             $filename = $imageContent->getClientOriginalName();
-            // сохраняем оригинал и проверяем успешность сохранения
+            // сохраняем оригинал и проверяем успешность сохранения 
             Storage::disk('public')->putFileAs(
                 $path,
                 $imageContent,

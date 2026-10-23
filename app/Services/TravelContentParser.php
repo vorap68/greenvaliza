@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Services;
 
 use DOMDocument;
@@ -16,10 +17,6 @@ class TravelContentParser
 {
     public static function parse(string $html): array
 
-
-
-
-
     {
         $dom = new DOMDocument('1.0', 'UTF-8');
         libxml_use_internal_errors(true);
@@ -28,23 +25,10 @@ class TravelContentParser
 
         $xpath = new DOMXPath($dom);
 
-
-
-
         // 🔹 HEADER
         $headerImages = $xpath->query('//table[1]//img');
         $titleNode    = $xpath->query('//table[1]//span')->item(0);
         $subtitleNode = $xpath->query('//table[1]//span')->item(1);
-
-
-
-
-
-
-
-
-
-
 
         $header = [
             'background'  => self::extractBackground($xpath->query('//table[1]//td')->item(0)),
@@ -56,18 +40,13 @@ class TravelContentParser
                 $headerImages->item(1)?->getAttribute('src'),
                 150
             ),
-         
+
             'title'       => trim($titleNode?->textContent ?? ''),
             'subtitle'    => trim($subtitleNode?->textContent ?? ''),
 
-               'title_color'    => self::extractColor($titleNode),
-           'subtitle_color' => self::extractColor($subtitleNode),
-
-
-
+            'title_color'    => self::extractColor($titleNode),
+            'subtitle_color' => self::extractColor($subtitleNode),
         ];
-
-
 
         // 🔹 GALLERY
         $gallery = [];
@@ -84,7 +63,7 @@ class TravelContentParser
         // 🔹 ITEMS
 
         $items = [];
-       
+
         foreach ($xpath->query('//table[last()]//table//tr') as $tr) {
             if (! $tr instanceof \DOMElement) {
                 continue;
@@ -95,15 +74,15 @@ class TravelContentParser
                 continue;
             }
 
-              
+
             $link = $tr->getElementsByTagName('a')->item(0);
 
-              $bgColor = null;
-            
- $tds = $tr->getElementsByTagName('td');
-    if ($tds->length >= 2) {
-        $bgColor = $tds->item(1)->getAttribute('bgcolor');
-    }
+            $bgColor = null;
+
+            $tds = $tr->getElementsByTagName('td');
+            if ($tds->length >= 2) {
+                $bgColor = $tds->item(1)->getAttribute('bgcolor');
+            }
 
             $items[] = [
                 'title'       => trim($link?->textContent ?? $tr->textContent),
@@ -116,7 +95,7 @@ class TravelContentParser
                     $imgs->item(1)->getAttribute('src'),
                     400
                 ),
-                 'bgcolor'  => $bgColor,
+                'bgcolor'  => $bgColor,
             ];
         }
 
@@ -152,7 +131,7 @@ class TravelContentParser
     }
 
     //метод для извлечения цвета текста из стиля
-    private static function extractColor( ? \DOMElement $node): ?string
+    private static function extractColor(?\DOMElement $node): ?string
     {
         if (! $node) {
             return null;

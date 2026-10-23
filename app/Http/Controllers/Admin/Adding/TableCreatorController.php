@@ -5,6 +5,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Posts\TravelTable;
 use App\Services\SlugService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Throwable;
 
 /**
  *  Контроллер для создания поста-таблицы в категории travel, включая создание карточки меню и сохранение изображения
@@ -40,13 +43,15 @@ class TableCreatorController extends Controller
         $validated = $request->validate([
             'title'       => 'required|string',
             'description' => 'required|string',
-            'image'       => 'nullable|image|max:14096',
+            'image'        => 'required|image|max:14096',
         ]);
 
         $slug = $this->slugService->make($validated['title']);
 
         // Создаем запись в главном меню категории - пост-заставку
         // метод из CardCreatorController
+         DB::beginTransaction();
+        try {
         $postCard = $cardCreate->createCard(
             title: $validated['title'],
             slug: $slug,
@@ -54,21 +59,16 @@ class TableCreatorController extends Controller
             image: $validated['image'],
             type: 'tble',
         );
-        if (! $postCard) {
-            return response()->json(['message' => 'Error creating menu card'], 500);
-        }
+       
         // Сохряняем изображение на диске и создаем ресайзы
         // метод createImage из CardCreatorController
-        if ($request->hasFile('image')) {
             $imageContent = $request->file('image');
             $imageResult  = $cardCreate->createImage($imageContent, $category = 'travel', $postCard);
             if (! $imageResult['success']) {
-                return response()->json(['message' => 'Фото или ресайзы не сохранились (controller)'], 500);
+                throw new \RuntimeException(
+                    'Фото или ресайзы не сохранились'
+                );
             }
-
-        } else {
-            return response()->json(['message' => 'фото не выбрано']);
-        };
 
         // Создаем сырой контент для поста-таблицы из шаблона Blade
         $content = view('travel_table')->render();
@@ -81,12 +81,21 @@ class TableCreatorController extends Controller
             'content'     => $content,
             'menu_id'     => $postCard->id,
         ];
+       
         $post = TravelTable::create($value);
-        if (! $post) {
-            return response()->json(['message' => 'Error creating travel post'], 500);
-        }
-        return response()->json(['post_id' => $post->id,
-            'File_Location'                    => $imageResult['File_Location']]);
-    }
+          DB::commit();
+       return response()->json(['post_id' => $post->id,
+            'File_Location'=> $imageResult['File_Location']]);
+    
+      } catch (Throwable  $e) {
+            // 3. В случае любой ошибки отменяем все изменения
+            DB::rollBack();
 
+            // (Опционально) Логируем ошибку или выводим сообщение пользователю
+            Log::error('Ошибка транзакции: ' . $e->getMessage());
+
+            // Возвращаем ошибку или выбрасываем исключение дальше
+            throw $e;
+        }
+    }
 }

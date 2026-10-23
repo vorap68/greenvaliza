@@ -28,7 +28,6 @@ class TravelPostController extends Controller
     if (!empty($search)) {
         $query->where('title', 'like', "%{$search}%");
     }
-
     // Сортировка
     $sortBy = $request->input('sort_by', 'id');
     $sortDir = $request->input('sort_dir', 'desc');

@@ -6,7 +6,6 @@ use App\Http\Resources\TravelResource;
 use App\Models\Categories\TravelMenu;
 use App\Models\Posts\TravelPost;
 use App\Models\Posts\TravelTable;
-use App\Services\CommentService;
 use App\Services\TravelContentParser;
 
 /**
@@ -58,12 +57,7 @@ class TravelController extends Controller
 
     }
 
-      public function comments(string $slug, CommentService $comment)
-    {
-        $post = TravelPost::where('slug',$slug)->firstOrFail();
-        $commitResult = $comment->getComments('App\Models\Posts\TravelPost', $post->id);
-        return response()->json(['comments'=>$commitResult]); 
-    }
+    
    
 
 }

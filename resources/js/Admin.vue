@@ -25,7 +25,7 @@ export default defineComponent({
     name: 'Admin',
     components: {
         SiderMenu,
-        TravelIndex: () => import('./admin/travelPost/index.vue'),
+       // TravelIndex: () => import('./admin/travelPost/index.vue'),
     }
 
 })

@@ -2,7 +2,7 @@
  * Роуты для добавления постов , таблиц , фото 
  * все вызываются в admin/SiderMenu.vue
  */
-const routes = [
+const routesMainAddinng = [
     {
         path: '/admin/', component: () => import('../Main.vue'),
         name: 'adminMain',
@@ -34,4 +34,4 @@ const routes = [
     },
 ]
 
-export default routes;
+export default routesMainAddinng;

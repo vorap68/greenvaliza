@@ -7,6 +7,7 @@
 /vendor
 /storage/app/public
 /tmp/db
+/tmp/db-test
 .env
 .env.backup
 .env.production

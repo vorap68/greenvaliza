@@ -5,6 +5,7 @@ namespace App\Services;
 use Illuminate\Support\Str;
 
 /**
+ * Использование исключительно в тестах
  * Сервис для парсинга HTML-контента для получения путей катринок в тестах постов
  */
 class HtmlSrcParse

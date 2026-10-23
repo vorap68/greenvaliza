@@ -32,7 +32,7 @@
 
         <!-- Выбранный пост -->
         <div v-if="selectedPost" class="alert alert-success">
-            Выбран пост: <b>{{ selectedPost.title }}</b>
+            Выбран пост: <b>{{ selectedPost.title }}, id:{{selectedPost.id }}</b>
         </div>
 
         <!-- Очистка -->
@@ -67,7 +67,7 @@ export default defineComponent({
             search: "",
 
             /** 
-             * @type {Post[]} posts - Массив всех постов для выбранной категории.
+             * @type {Post[]} posts - Массив всех постов для выбранной категории. 
             */
             posts: [],
             filteredPosts: [],

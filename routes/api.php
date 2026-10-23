@@ -1,7 +1,4 @@
 <?php
-
-
-use App\Models\Comment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
@@ -38,12 +35,6 @@ Route::get('/test-api-auth', function (Request $request) {
 });
 //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-Route::get('/test', function () {
-    $comments = Comment::where(['commentable_type' => 'App\Models\Posts\TravelPost', 'commentable_id' => 11])
-            ->get();
-    dd($comments);
-
-});
 
 // роут на стартовую страницу
 Route::get('/categories', [App\Http\Controllers\Api\CategoryController::class, 'index']);
@@ -68,10 +59,6 @@ Route::get('{postType}/{postId}/comments',[App\Http\Controllers\Api\CommentContr
 Route::post('{postType}/{postId}/comments',[App\Http\Controllers\Api\CommentController::class,'store']);
 
 
-// Роуты для авторизации
-//  Route::post('/login',[App\Http\Controllers\Auth\LoginController::class,'login']);
-
-
 // Admin routes!!!!!!!!!!! 
 Route::prefix('admin')->group(function () {
     // Main page
@@ -87,8 +74,8 @@ Route::prefix('admin')->group(function () {
     //смена имени поста
     Route::put('/change-title/{category_name}/{id}', [App\Http\Controllers\Admin\ChangeTitle\TitleAllCategoryController::class, 'updateAllCat'])->name('api.titleall.update');
    Route::put('/change-title-travel/table/{id}', [App\Http\Controllers\Admin\ChangeTitle\TitleTravelController::class, 'updateTravelTable']);
-   Route::put('/change-title-travel/post/single/{id}', [App\Http\Controllers\Admin\ChangeTitle\TitleTravelController::class, 'updateTravelPostSingle'])->name('api.titletravel.post');
-   Route::put('/change-title-travel/post/final/{id}', [App\Http\Controllers\Admin\ChangeTitle\TitleTravelController::class, 'updateTravelPostFinal'])->name('api.titletravel.post');
+   Route::put('/change-title-travel/post/single/{id}', [App\Http\Controllers\Admin\ChangeTitle\TitleTravelController::class, 'updateTravelPostSingle'])->name('api.titletravel.single.post');
+   Route::put('/change-title-travel/post/final/{id}', [App\Http\Controllers\Admin\ChangeTitle\TitleTravelController::class, 'updateTravelPostFinal'])->name('api.titletravel.final.post');
    
     // роуты для карточек
     Route::get('/postcard-menu/{category_name}', [App\Http\Controllers\Admin\PostCardController::class, 'index']);
@@ -111,10 +98,10 @@ Route::prefix('admin')->group(function () {
     Route::patch('/travel-post/{id}/toggle-visual', [App\Http\Controllers\Admin\TravelPostController::class, 'visual'])->name('api.travels.visual');
     
     // роуты для  травел таблиц
-    Route::get('/travel-table', [App\Http\Controllers\Admin\TravelTableController::class, 'index'])->name('api.travels.index');
+    Route::get('/travel-table', [App\Http\Controllers\Admin\TravelTableController::class, 'index'])->name('api.travels.table.index');
     Route::get('/travel-table/{id}', [App\Http\Controllers\Admin\TravelTableController::class, 'tableShow'])->name('api.travels.tableshow');
-    Route::put('/travel-table/{id}', [App\Http\Controllers\Admin\TravelTableController::class, 'update'])->name('api.travels.update');
-    Route::patch('/travel-table/{id}/toggle-visual', [App\Http\Controllers\Admin\TravelTableController::class, 'visual'])->name('api.travels.visual');
+    Route::put('/travel-table/{id}', [App\Http\Controllers\Admin\TravelTableController::class, 'update'])->name('api.travels.table.update');
+    Route::patch('/travel-table/{id}/toggle-visual', [App\Http\Controllers\Admin\TravelTableController::class, 'visual'])->name('api.travels.table.visual');
  
 
     //роуты для советов 

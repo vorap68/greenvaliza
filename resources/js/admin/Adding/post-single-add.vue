@@ -88,10 +88,9 @@ export default defineComponent({
                     formData,
                     { headers: { "Content-Type": "multipart/form-data" } }
                 );
-                console.log('response.data_after_create', response.data);
+                console.log('response.data_after_create', response.data.post_id);
                 alert("Карточка меню создана успешно ",
-
-                );
+                    );
 
                 // После успешного создания пост-превью-заставка, получаем его ID и 
                 // redirect  на страницу редактирования созданного поста
@@ -112,6 +111,8 @@ export default defineComponent({
 
             } catch (e) {
                 console.error(e);
+                console.log(e.response.status);      // 422
+                console.log(e.response.data.errors); // Ошибки валидации
                 alert("Ошибка создания поста (component)");
             }
         }

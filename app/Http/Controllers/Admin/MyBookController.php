@@ -58,8 +58,7 @@ class MyBookController extends Controller
     {
 
         $content = $request->input('content');
-
-        $mybook          = MybookPost::findOrFail($id);
+        $mybook = MybookPost::findOrFail($id);
         $mybook->content = $content;
         $mybook->save();
         return response()->json(['message' => 'Travel post updated successfully']);
@@ -73,7 +72,7 @@ class MyBookController extends Controller
      */
     public function visual($id)
     {
-        $mybook            = MybookPost::findOrFail($id);
+        $mybook = MybookPost::findOrFail($id);
         $mybook->is_visual = ! $mybook->is_visual;
         $mybook->save();
         return response()->json(['message' => 'MyBook post visual status changed successfully', 'is_visual' => $mybook->is_visual]);

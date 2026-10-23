@@ -53,7 +53,6 @@ class PostCardController extends Controller
  */
     public function show($category_name, $id)
     {
-        response()->json(['category_name' => $category_name, 'id' => $id]);
         $postcard = match ($category_name) {
             'travel' => new TravelResource(TravelMenu::where('id', $id)->firstOrFail()),
             'guide'  => new AllPostResource(GuideMenu::where('id', $id)->firstOrFail()),
