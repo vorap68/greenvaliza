@@ -46,7 +46,7 @@ class ImageResizeCommand extends Command
     public function dirToName(string $folder, ImageService $imageService)
     {
         $dir = Storage::disk('public')->path('/images/' . $folder);
-        // dump('Папка для обхода всех файлов в директории и поддиректориях', $dir);
+         //dd('Папка для обхода всех файлов в директории и поддиректориях', $dir);
 
         // Рекурсивный итератор для обхода всех файлов в директории и поддиректориях
         $rii = new \RecursiveIteratorIterator(

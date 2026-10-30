@@ -90,12 +90,21 @@ class ImageService
         foreach ($filePathArray as $key => $source) { 
             // return response()->json(['key'=>$key,'source' => $source]);
             // Размеры: ключ => [width, height, use_as_width_for_srcset]
-            $sizes = [
+            // $sizes = [
+            //     '150'  => [150, 150, 'cover'],
+            //     '400'  => [400, null, 'scaleDown'],
+            //     '600'  => [600, null, 'scaleDown'],
+            //     '768'  => [768, null, 'scaleDown'],
+            //     '1200' => [1200, null, 'scaleDown'],
+            // ];
+
+            // этот массив для гл страницы и всех страниц меню все фото квадраты
+              $sizes = [
                 '150'  => [150, 150, 'cover'],
-                '400'  => [400, null, 'scaleDown'],
-                '600'  => [600, null, 'scaleDown'],
-                '768'  => [768, null, 'scaleDown'],
-                '1200' => [1200, null, 'scaleDown'],
+                '400'  => [400, 400, 'cover'],
+                '600'  => [600, 600, 'cover'],
+                '768'  => [768, 768, 'cover'],
+                '1200' => [1200, 1200, 'cover'],
             ];
 
             // Получаем контент изображения / путь

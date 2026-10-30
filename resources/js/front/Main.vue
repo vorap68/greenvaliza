@@ -1,9 +1,11 @@
 `<template>
     <div class="row">
-        <div class="col-sm-6 col-md-4" v-for="category in categories">
+        <div   class="category-column"
+                v-for="category in categories"
+                :key="category.id">
             <article class="grid hentry">
                 <figure class="effect-smart">
-                    <router-link :to="`${category.name}`">
+                    <!-- <router-link :to="`${category.name}`"> -->
                         <!-- 
                         * Используем компонент ResponsiveImage для отображения изображения категории.
                         * Компонент принимает следующие пропсы:
@@ -14,16 +16,18 @@
                         *-->
                         <ResponsiveImage class="post-thumb lazyloaded" :id="category.id" :imageName="category.imageName"
                             folder="categoryMain" />
-                    </router-link>
+                    <!-- </router-link> -->
 
                     <figcaption>
                         <h2 class="entry-title">
-                            <router-link :to="`${category.name}`">
-                                {{ category.title }}
+                           <!-- <router-link :to="{name: 'MenuAllCategories',
+                             params:{category:category.name}}">  -->
+                             <router-link :to="`${category.name}`">
+                               {{ category.title }}
                             </router-link>
                         </h2>
                         <p>
-                            {{ category.description }}
+                            {{ category.description }} 
                         </p>
                     </figcaption>
                 </figure>
@@ -46,7 +50,10 @@ import ResponsiveImage from './ResponsiveImage.vue';
  */
 export default defineComponent({
     name: 'Main',
-    components: { ResponsiveImage },
+    components: 
+    { ResponsiveImage,
+     },
+     
     data() {
         return {
             categories: [],
@@ -79,4 +86,23 @@ export default defineComponent({
 });
 
 </script>
-<style scoped></style>
+<style scoped>
+.category-column {
+    float: left;
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+@media (min-width: 400px) {
+    .category-column {
+        width: 50%;
+    }
+}
+
+@media (min-width: 1024px) {
+    .category-column {
+        width: 33.333333%;
+    }
+}
+</style>

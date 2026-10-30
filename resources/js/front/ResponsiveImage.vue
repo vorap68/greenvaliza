@@ -73,11 +73,23 @@ export default {
 
         sizes() {
             return `(max-width: 575.98px) 100vw, 
-          (max-width: 767.98px) 50vw, 
-               (max-width: 991.98px) 33.333vw, 
-              33.333vw`;
+                    (max-width: 767.98px) 50vw, 
+                   (max-width: 991.98px) 33.333vw, 
+                   33.333vw`;
         }
     },
 
 }
 </script>
+
+
+<style scoped>
+.post-thumb {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+</style>
+
+

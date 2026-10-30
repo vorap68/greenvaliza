@@ -38,7 +38,13 @@ export default defineComponent({
   background-repeat: no-repeat;
   background-attachment: fixed;
   background-size: 100% auto;
-  min-height: 100vh;
+    min-height: 100vh;
+  /* background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    background-size: 100% auto;
+    min-height: 100vh;
+    background-color: #343a40; */
 }
 
 /* Чтобы контент читался */

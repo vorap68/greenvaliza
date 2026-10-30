@@ -8,7 +8,7 @@ import { defineAsyncComponent } from 'vue';
 
 
 export default {
-    name: 'PostView',
+    name: 'travel-choice-post',
     components: {
 
     },

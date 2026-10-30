@@ -5,34 +5,22 @@
                 <h1 class="page-title">Я и мои книги</h1>
             </div>
         </div>
-
-        <div class="col-sm-6 col-md-4" v-for="mybook in MyBooks">
-            <article id="post-63989"
-                class="grid post-63989 post type-post status-publish format-standard has-post-thumbnail hentry mybook-putevoditeli">
-                <figure class="effect-smart">
-                    <a href="#">
-                        <ResponsiveImage class="post-thumb lazyloaded" folder="categoryMenu/mybook" :id="mybook.id"
-                            :imageName="mybook.imageName" />
-
-                    </a>
-                    <figcaption>
-                        <router-link :to="{ name: 'mybook-post', params: { slug: mybook.slug } }">
-                            {{ mybook.title }}
-                        </router-link>
-                        <h2 class="entry-title">
-                            <a href="#" rel="bookmark">{{ mybook.title }}</a>
-                        </h2>
-                        <p>{{ mybook.description }}</p>
-                    </figcaption>
-                </figure>
-            </article>
-        </div>
+  <CardMenu   v-for="mybook in mybooks"
+     :card="mybook"
+     :toRoute="{
+                name: 'mybook-post',
+                params: { slug: mybook.slug }
+            }"
+     imageFolder="categoryMenu/mybook"/>
+      
     </div>
 </template>
 
 <script>
 import axios from 'axios';
 import ResponsiveImage from '../ResponsiveImage.vue';
+import CardMenu from '../CardMenu.vue';
+
 export default {
     name: 'Menu',
 
@@ -41,10 +29,12 @@ export default {
         console.log('Menu component mounted.');
     },
 
-    components: { ResponsiveImage },
+    components: { ResponsiveImage,
+        CardMenu,
+     },
     data() {
         return {
-            MyBooks: [],
+            mybooks: [],
             imageUrl: '',
             imageName: '',
             slug: ''
@@ -57,11 +47,11 @@ export default {
                 if (!response.data) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
-                this.MyBooks = response.data.data;
+                this.mybooks = response.data.data;
                 //this.MyBooks = response.data;
-                console.log('получено:', this.MyBooks);
+                console.log('получено:', this.mybooks);
             } catch (error) {
-                console.error('Error fetching MyBook:', error);
+                console.error('Error fetching mybooks:', error);
             }
         }
     }

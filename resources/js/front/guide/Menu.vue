@@ -5,39 +5,23 @@
                 <h1 class="page-title">Путеводители</h1>
             </div>
         </div>
-        <div class="col-sm-6 col-md-4" v-for="guide in guides" :key="guide.id">
-            <article id="post-63989"
-                class="grid post-63989 post type-post status-publish format-standard has-post-thumbnail hentry guide-putevoditeli">
-                <figure class="effect-smart">
-                    <a v-if="guide.image" href="#" rel="bookmark" class="image-link">
-                        <ResponsiveImage class="post-thumb lazyloaded" folder="categoryMenu/guide/" :id="guide.id"
-                            :imageName="guide.imageName" />
-                    </a>
-                    <!-- PLACEHOLDER -->
-                    <a v-else href=" #" rel="bookmark" class="image-placeholder">
-                        <span class="placeholder-text">
-                            {{ guide.title }}
-                        </span>
-                    </a>
-                    <figcaption>
-                        <router-link :to="{ name: 'guide-post', params: { slug: guide.slug } }">
-                            {{ guide.title }}
-                        </router-link>
-                        <h2 class="entry-title">
-
-                            <a href="#" rel="bookmark">{{ guide.title }}</a>
-                        </h2>
-                        <p>{{ guide.description }}</p>
-                    </figcaption>
-                </figure>
-            </article>
-        </div>
+        <CardMenu   v-for="guide in guides"
+     :card="guide"
+     :toRoute="{
+                name: 'guide-post',
+                params: { slug: guide.slug }
+            }"
+     imageFolder="categoryMenu/guide"/>
+           
     </div>
+  
 </template>
 
 <script>
 import axios from 'axios';
 import ResponsiveImage from '../ResponsiveImage.vue';
+import CardMenu from '../CardMenu.vue';
+
 export default {
     name: 'Menu',
 
@@ -46,7 +30,9 @@ export default {
         console.log('Menu component mounted.');
     },
 
-    components: { ResponsiveImage },
+    components: { ResponsiveImage ,
+        CardMenu
+    },
     data() {
         return {
             guides: [],
@@ -74,26 +60,5 @@ export default {
 } 
 </script>
 <style>
-.image-placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
 
-    width: 100%;
-    aspect-ratio: 16 / 9;
-
-    background: linear-gradient(135deg, #ececec, #dcdcdc);
-    color: #555;
-
-    text-decoration: none;
-    font-weight: 600;
-    text-align: center;
-
-    padding: 16px;
-    border-radius: 6px;
-}
-
-.placeholder-text {
-    line-height: 1.4;
-}
 </style>

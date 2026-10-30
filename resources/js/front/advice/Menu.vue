@@ -5,33 +5,21 @@
                 <h1 class="page-title">Советы и полезности</h1>
             </div>
         </div>
-
-        <div class="col-sm-6 col-md-4" v-for="advice in advices">
-            <article id="post-63989"
-                class="grid post-63989 post type-post status-publish format-standard has-post-thumbnail hentry advice-putevoditeli">
-                <figure class="effect-smart">
-                    <a href="#">
-                        <ResponsiveImage class="post-thumb lazyloaded" folder="categoryMenu/advice" :id="advice.id"
-                            :imageName="advice.imageName" />
-                    </a>
-                    <figcaption>
-                        <router-link :to="{ name: 'advice-post', params: { slug: advice.slug } }">
-                            {{ advice.title }}
-                        </router-link>
-                        <h2 class="entry-title">
-                            <a href="#" rel="bookmark">{{ advice.title }}</a>
-                        </h2>
-                        <p>{{ advice.description }}</p>
-                    </figcaption>
-                </figure>
-            </article>
-        </div>
+     <CardMenu   v-for="advice in advices"
+     :card="advice"
+     :toRoute="{
+                name: 'advice-post',
+                params: { slug: advice.slug }
+            }"
+     imageFolder="categoryMenu/advice"/>
+           
     </div>
 </template>
 
 <script>
 import axios from 'axios';
 import ResponsiveImage from '../ResponsiveImage.vue';
+import CardMenu from '../CardMenu.vue';
 export default {
     name: 'Menu',
 
@@ -40,7 +28,9 @@ export default {
         console.log('Menu component mounted.');
     },
 
-    components: { ResponsiveImage },
+    components: { ResponsiveImage,
+        CardMenu,
+     },
     data() {
         return {
             advices: [],
@@ -52,7 +42,7 @@ export default {
                 const response = await axios.get('/api/advice');
                 if (!response.data) {
                     throw new Error(`HTTP error! status: ${response.status}`);
-                }
+                } 
                 this.advices = response.data.data;
                 console.table(this.advices);
             } catch (error) {

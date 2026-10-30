@@ -1,48 +1,149 @@
+```vue
 <template>
     <header id="masthead" class="site-header" role="banner">
         <div class="container">
             <div class="row">
-                <div class="col-sm-12" style="padding-top:10px; padding-bottom:10px;">
+                <div class="col-sm-12 header-column">
                     <div class="site-branding">
-                        <div style="text-align: left; margin-bottom: 10px;">
-                            <h1
-                                style="text-transform: none; font-size: 24px; margin-bottom: 10px;text-transform: uppercase;">
-                                <a id="blogname" style="color:white;" rel="home" href="http://localhost:8889/"
-                                    title="Зеленый чемодан"> Зеленый чемодан </a>
+
+                        <!-- Название сайта -->
+                        <div class="header-main">
+                            <h1 class="site-title">
+                                <a
+                                    id="blogname"
+                                    rel="home"
+                                    href="/"
+                                    title="Зеленый чемодан"
+                                >
+                                    Зеленый чемодан
+                                </a>
                             </h1>
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <div style="flex: 1; text-align: left;">
-                                <h1 style="text-transform: none; font-size: 20px; color: white;"> Если хотим мы
-                                    напиться свободы — пакуй зеленый чемодан</h1>
-                            </div>
-                            <div style="display: flex; justify-content: flex-end;">
-                                <h1 style="color:white; font-size: 20px;" class="btn ">
-                                    <a href="https://greenvaliza.co.ua/donate-sum/" style="color:white;"> Помощь
-                                        проекту</a>
-                                </h1>
+
+                            <!-- Помощь проекту -->
+                            <div class="donate">
+                                <a
+                                    href="https://greenvaliza.co.ua/donate-sum/"
+                                    class="donate-link"
+                                >
+                                    Помощь проекту
+                                </a>
                             </div>
                         </div>
+
+                        <!-- Слоган только от 1024px -->
+                        <div class="header-slogan">
+                            Если хотим мы напиться свободы — пакуй зеленый чемодан
+                        </div>
+
                     </div>
                 </div>
             </div>
         </div>
     </header>
-
-
 </template>
-<script>
 
+<script>
 import { defineComponent } from 'vue';
+
 export default defineComponent({
     name: 'HeaderMenu',
-    data() {
-        return {
-            imageUrl: '/storage/images/categories/fon.jpg'
-        }
-    },
 });
-
-
 </script>
-<style scoped></style>
+
+<style scoped>
+.header-column {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.header-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.site-title {
+    margin: 0;
+    font-size: 24px;
+    text-transform: uppercase;
+ }
+
+.site-title a {
+    color: white;
+    text-decoration: none;
+}
+
+.donate {
+    flex-shrink: 0;
+}
+
+.donate-link {
+    display: inline-block;
+    padding: 8px 12px;
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+     padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.header-slogan {
+    display: none;
+    margin-top: -6px;
+    line-height: 1.1;
+}
+
+
+
+@media (min-width: 1024px) {
+    .header-main {
+        display: block;
+    }
+
+   
+    .site-title {
+        margin-bottom: 0;
+        padding-top: 10px;
+    }
+
+    .donate {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: -4px;
+    }
+
+  
+
+    .header-slogan {
+        display: block;
+        color: white;
+        font-size: 20px;
+        text-align: left;
+        margin-bottom: 10px;
+    }
+
+}
+
+@media (max-width: 399.98px) {
+    .header-main {
+        gap: 6px;
+    }
+
+    .site-title {
+        font-size: 18px;
+    }
+
+    .donate-link {
+        font-size: 14px;
+        padding: 6px 4px;
+    }
+}
+
+@media (max-width: 1023.98px) {
+    .header-column {
+        padding-top: 26px;
+        padding-bottom: 26px;
+    }
+}
+</style>

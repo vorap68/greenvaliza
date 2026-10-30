@@ -58,13 +58,13 @@ export default {
     */
     categoryCard(newCategory) {
       if (!newCategory) return;
-      this.loadPosts();
+      this.loadImages();
     },
   },
 
 
   methods: {
-    async loadPosts() {
+    async loadImages() {
       /**
      * Получает фото для заставок-карт для выбраной категории 
      */
