@@ -7,10 +7,10 @@
   }">
     <tbody>
       <tr>
-        <td height="900">
+        <td class="items-wrapper-cell">
 
           <!-- ВНУТРЕННЯЯ ТАБЛИЦА -->
-          <table width="85%" border="0" align="center" style="border-spacing: 3px; border-collapse: separate;">
+          <table class="travel-items-table" width="85%" border="0" align="center" style="border-spacing: 3px; border-collapse: separate;">
             <tbody>
               <!-- /**
               * Здесь цикл обращений к каждому элементу из массива items, который передается в компонент.
@@ -22,19 +22,17 @@
               * Фон каждой ячейки может быть задан индивидуально через свойство background элемента,
               * или по умолчанию будет использоваться светло-желтый цвет #FDF5E6, если background не указан.
               */ -->
-              <tr v-for="(item, i) in items" :key="i">
-                <td width="37%" :style="{
-                  backgroundColor: item.background || '#FDF5E6'
-                }">
+              <tr v-for="(item, i) in items" :key="i" class="travel-item-row">
+                <td class="item-image-cell" :style="{ backgroundColor: item.background || '#FDF5E6' }">
                   <img :src="item.left_image" />
                 </td>
 
-                <td width="23%" bgcolor="#FDF5E6" align="center" :style="{
+                <td class="item-title-cell" align="center" :style="{
                   backgroundColor: item.background || '#FDF5E6'
                 }">
                   <em>
                     <strong>
-                      <span style="font-size: x-large;">
+                      <span  class="item-title">
                         <!-- /**
                         * Cсылка на страницу путешествия, final-пост
                         */ -->
@@ -49,9 +47,8 @@
                   </em>
                 </td>
 
-                <td width="37%" :style="{
-                  backgroundColor: item.background || '#FDF5E6'
-                }">
+                <!-- Правая фотография -->
+                <td class="item-right-image-cell" :style="{ backgroundColor: item.background || '#FDF5E6' }">
                   <img :src="item.right_image" />
                 </td>
               </tr>
@@ -79,6 +76,17 @@ export default {
 </script>
 
 <style scoped>
+.travel-items-table {
+    width: 85%;
+    table-layout: fixed;
+    border-spacing: 3px;
+    border-collapse: separate;
+}
+.item-image-cell,
+.item-right-image-cell {
+    width: 38.2%;
+}
+
 img {
   width: 100%;
   height: auto;
@@ -87,5 +95,63 @@ img {
 
 span {
   font-family: 'PT Serif';
+}
+
+.travel-item-row td {
+  vertical-align: middle;
+}
+
+.item-title {
+    font-size: x-large;
+}
+
+@media (max-width: 990px) and (min-width: 761px) {
+    .item-title {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 850px) and (min-width: 761px) {
+    .item-title {
+        font-size: 16px;
+    }
+
+}
+
+@media (max-width: 760px) {
+
+  /* Строка превращается в вертикальную структуру */
+  .travel-item-row {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Левая фотография */
+  .item-image-cell {
+    display: block;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  /* Название под фотографией */
+  .item-title-cell {
+    display: block;
+    width: 100% !important;
+    box-sizing: border-box;
+    text-align: center;
+    border-bottom: 2px solid #999;
+    padding: 12px;
+  }
+
+  /* Правая фотография исчезает */
+  .item-right-image-cell {
+    display: none;
+  }
+
+  /* Внутренняя таблица занимает всю доступную ширину */
+  .travel-item-row img {
+    width: 100%;
+    height: auto;
+  }
 }
 </style>

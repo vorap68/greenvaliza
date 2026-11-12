@@ -23,10 +23,10 @@ const routesMainAddinng = [
         name: 'AddingPostForTable',
     },
 
-    {
-        path: '/admin/menuadd', component: () => import('../Adding/menuadd.vue'),
-        name: 'AddingMenu',
-    },
+    // {
+    //     path: '/admin/menuadd', component: () => import('../Adding/menuadd.vue'),
+    //     name: 'AddingMenu',
+    // },
 
     {
         path: '/admin/image/imageadd', component: () => import('../Adding/Image/imageadd.vue'),

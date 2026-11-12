@@ -8,7 +8,11 @@
 
        <!-- Modernizer должен быть в head -->
     <script src="{{ asset('js/modernizer.js') }}"></script>
-
+    <script
+    defer
+    src="http://localhost:3000/script.js"
+    data-website-id="60df29da-a126-4c11-b6d9-ae0911f4a92c"
+></script>
     <!-- Vue + стили через Vite -->
     @vite('resources/js/front.js')
 

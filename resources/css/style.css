@@ -688,6 +688,7 @@ a:active {
 ## Posts and pages
 --------------------------------------------------------------*/
    BODY { background-color: #FAEBD7; 
+   }
 
 
 .sticky {
@@ -849,7 +850,7 @@ object {
 
 @media (min-width: 1200px) {
     .container {
-        max-width: 1170px !important;
+        max-width: 1200px !important;
     }
 }
 

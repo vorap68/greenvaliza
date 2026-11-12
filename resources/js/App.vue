@@ -6,6 +6,7 @@
   <div class="page-background">
     <div class="site-content">
       <div class="container">
+        <!-- общий контент -->
         <div class="row">
           <div class="col-12">
             <main class="site-main">
@@ -37,7 +38,8 @@ export default defineComponent({
   background-position: center top;
   background-repeat: no-repeat;
   background-attachment: fixed;
-  background-size: 100% auto;
+  /* background-size: 100% auto; */
+  background-size:cover;
     min-height: 100vh;
   /* background-position: center top;
     background-repeat: no-repeat;

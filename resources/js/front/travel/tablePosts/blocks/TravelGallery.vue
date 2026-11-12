@@ -1,7 +1,8 @@
 <template>
   <table v-if="images && images.length" width="90%" align="center">
     <tbody>
-      <tr v-for="(img, index) in images" :key="index">
+      <tr v-for="(img, index) in images" :key="index"    class="gallery-row"
+    :class="{ 'gallery-row-hidden': index > 0 }">
         <td class="gallery-td" align="center">
           <img :src="img" loading="lazy" decoding="async" />
         </td>
@@ -27,7 +28,7 @@ export default {
 </script>
 
 <style scoped>
-.gallery-td img {
+.gallery-td img { 
   width: 100%;
   max-width: 100%;
   height: auto;
@@ -38,5 +39,11 @@ export default {
 /* отступ между изображениями (как margin-top: 20px) */
 tr+tr .gallery-td img {
   margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    .gallery-row-hidden {
+        display: none;
+    }
 }
 </style>

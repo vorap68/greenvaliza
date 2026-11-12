@@ -17,7 +17,7 @@
           </p>
         </td>
 
-        <td class="cell image-cell" width="201" height="181" align="center">
+        <td class="cell image-cell" width="201" height="181" align="center"> 
           <img :src="header.right_image" width="120" height="120" />
         </td>
       </tr>
@@ -68,8 +68,8 @@ export default {
   font-size: 32px;
   font-style: italic;
   font-weight: bold;
-
-  margin: 0;
+ margin: 20px 0 0;
+  /* margin: 0; */
 }
 
 .subtitle {
@@ -79,5 +79,11 @@ export default {
 
   font-weight: bold;
   margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+    .image-cell {
+        display: none;
+    }
 }
 </style>
