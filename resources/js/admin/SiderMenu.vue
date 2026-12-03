@@ -175,6 +175,13 @@
 
                         </div>
                     </li>
+                    <!-- Статистика Umami -->
+                    <li class="nav-item">
+                        <a href="/umami" class="nav-link" target="_blank" rel="noopener noreferrer">
+                            <i class="nav-icon bi bi-graph-up"></i>
+                            <p>Статистика</p>
+                        </a>
+                    </li>
                 </ul>
             </nav>
         </div>

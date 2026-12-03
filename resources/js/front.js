@@ -27,7 +27,8 @@ window.bootstrap = bootstrap;
 
 
 axios.defaults.withCredentials = true
-axios.defaults.baseURL = 'http://localhost:8889' // или из .env
+
+axios.defaults.baseURL = window.location.origin;
 
 // Стили
  import '../css/bootstrap-grid.css';

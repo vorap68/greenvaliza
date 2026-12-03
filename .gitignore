@@ -8,6 +8,12 @@
 /storage/app/public
 /tmp/db
 /tmp/db-test
+# pnpm
+/.pnpm-store/
+/pnpm-workspace.yaml
+
+# Umami - отдельный проект
+/umami/
 .env
 .env.backup
 .env.production

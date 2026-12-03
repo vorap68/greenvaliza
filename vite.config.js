@@ -7,8 +7,8 @@ export default defineConfig({
         vue(), // <-- добавляем сюда
         laravel({
             input: [
-                'resources/sass/app.scss',
-                'resources/js/app.js',
+                  'resources/js/front.js',
+                'resources/js/admin.js',
             ],
             refresh: true,
         }),

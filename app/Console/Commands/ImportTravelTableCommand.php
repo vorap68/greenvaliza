@@ -17,23 +17,31 @@ class ImportTravelTableCommand extends Command
     protected $description = 'Скачиваем посты-таблицы категории travel из меню Мои Путеш. (категория 2)';
 
     /**
-     * Execute the console command.
+     * Все скачивания таблицы-каталога нужно в адимнке стар сайта на WP задать поле 
+     * "acf" => array:1 [
+    * "is_menu" => 1
+    *  ]
+    * чтобы выделить нужный пост таблицы-каталога от обычных потов и скачать его 
      */
     public function handle()
     {
-        $postCreate = new CreateNewPost();
+        $postCreate = new CreateNewPost(); 
         $importer   = new TravelPostTableImport();
         $is_acf     = 'table'; // для скачив таблиц
-        $posts      =  $importer->getPosts(perPage:10, page:6 , is_acf: $is_acf , category_id: 2);
+        $posts      =  $importer->getPosts(perPage:1, page:1 , is_acf: $is_acf , category_id: 2);
         
         $result = [];
-        //dd('Посты для импорта', $posts);
+        foreach($posts as $post){
+            dump($post);
+        };
+       //die();
+        //dd('Посты для импорта', $posts[0]);
         foreach ($posts as $post) {
             //dd($post);
             $title   = $post['title']['rendered'];
             $html    = $post['content']['rendered'];
             $slug    = $post['slug'];
-            $menu_id = TravelMenu::where('slug', $slug)->value('id');
+            $menu_id = TravelMenu::where('slug', $slug)->value('id'); 
 
             try {
                 DB::beginTransaction();
@@ -42,7 +50,7 @@ class ImportTravelTableCommand extends Command
                     modelClass: TravelTable::class,
                     slug: $slug,
                     data: ['menu_id' => $menu_id,
-                        'title'          => $title,
+                        'title' => $title,
                     ]);
                 dump('Processing post: ' . $newPost);
                 //  если пост уже был — ничего не делаем
@@ -54,7 +62,7 @@ class ImportTravelTableCommand extends Command
                 }
                 //!!!!!!!!!!!!!!!!!!!!!
                 $images       = new ImportImage();
-                $result       = $images->imagesGetStore($html, $newPost->id, 'travel/table');
+                $result       = $images->imagesGetStore(html:$html, post_id:$newPost->id, category_name:'travelTable', storagePathFolder:'resize');
                 $content      = $result['html'];
                 $result = $newPost->update([
                     'content' => $content,

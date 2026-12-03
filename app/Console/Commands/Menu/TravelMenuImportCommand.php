@@ -20,8 +20,9 @@ class TravelMenuImportCommand extends Command
     public function handle()
     {
          $this->initClient();
-        $posts = $this->getPosts(10, 6, 2); // категория travel id=2(perPage,Page, category_id)
-        //dd($posts);
+        $posts = $this->getPosts(1, 1, 2); // категория travel id=2(perPage,Page, category_id)
+        //getPosts(1, это чтоб получить послед новый пост
+       // dd($posts);
                 foreach ($posts as $post) {
           $description = strip_tags($post['excerpt']['rendered']);
             $description = preg_replace('/\s+/', ' ', $description); 

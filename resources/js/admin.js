@@ -1,11 +1,5 @@
 import { createApp } from 'vue'
 
-// import App from './App.vue'
-// import routerfront from './front/route/router-front.js'; 
-// const app = createApp(App);
-// app.use(routerfront);
-// app.mount('#app');
-
 import Admin from './Admin.vue'
 import routeradmin from './admin/route/router-admin.js'; 
 const admin = createApp(Admin);
@@ -13,12 +7,10 @@ admin.use(routeradmin);
 admin.mount('#admin');
 
 
-
  import '../sass/app.scss';
 
  import axios  from 'axios';
  import Dropzone from "dropzone";
-
 
 import * as bootstrap from 'bootstrap';
 window.bootstrap = bootstrap;
@@ -26,9 +18,8 @@ window.bootstrap = bootstrap;
 import 'admin-lte/dist/css/adminlte.min.css';
 import 'admin-lte';
 
-
 axios.defaults.withCredentials = true
-axios.defaults.baseURL = 'http://localhost:8889' // или из .env
+axios.defaults.baseURL = window.location.origin;
 
 // Стили
  import '../css/bootstrap-grid.css';
@@ -40,9 +31,6 @@ import '../css/theme.css';
 import '../css/responsive.css';
 import '../css/post.css';
 import '../css/post-component.css';
-
-
-
 
 // Скрипты
 

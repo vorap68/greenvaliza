@@ -19,7 +19,8 @@ class TravelController extends Controller
      */
     public function index()
     {
-        $travels = TravelMenu::where('is_visual', 1)->get();
+        $travels = TravelMenu::where('is_visual', 1)
+        ->orderBy('Created_at')->get();
         //return response()->json($travels);
         return TravelResource::collection($travels);
     }

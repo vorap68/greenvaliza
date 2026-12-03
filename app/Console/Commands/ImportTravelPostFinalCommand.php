@@ -29,7 +29,7 @@ class ImportTravelPostFinalCommand extends Command
         $table_id   = TravelTable::where('term_id', $category_id)->value('id');
         $postCreate = new CreateNewPost();
         $importer   = new TravelPostTableImport();
-        $posts      = $importer->getPosts(perPage: 20, page :2, category_id: $category_id) ;
+        $posts      = $importer->getPosts(perPage: 6, page :1, category_id: $category_id) ;
       
         //dd($posts);
         foreach ($posts as $post) {
